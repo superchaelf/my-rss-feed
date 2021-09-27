@@ -8,7 +8,7 @@ My RSS feed helps you to follow news from your favorite websites and blogs.
 To install this application, run the following commands:
 
 ```bash
-git clone https://github.com/superChaimae/my-rss-feed.git
+git clone https://github.com/superchaelf/my-rss-feed
 cd my-rss-feed
 ```
 
