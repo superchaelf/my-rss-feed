@@ -1,0 +1,23 @@
+[
+    {
+        "id" : "1",
+        "feed_name" : "GitHub",
+        "feed_url" : "github.com",
+        "feed_periodicity" : 1,
+        "feed_periodicity_unit" : "hour"
+    },
+    {
+        "id" : "2",
+        "feed_name" : "Buzzfeed",
+        "feed_url" : "Buzzfeed.com",
+        "feed_periodicity" : 1,
+        "feed_periodicity_unit" : "min"
+    },
+    {
+        "id" : "3",
+        "feed_name" : "HuffingPost",
+        "feed_url" : "HuffingPost.com",
+        "feed_periodicity" : 1,
+        "feed_periodicity_unit" : "hour"
+    }
+]

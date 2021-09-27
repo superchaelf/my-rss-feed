@@ -1,0 +1,54 @@
+<div class="page-header">
+  <h1 *ngIf="!isEdit">Add a new RSS Feed</h1>
+  <h1 *ngIf="isEdit">Edit RSS Feed</h1>
+</div>
+
+<div class="card-body">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="feedName">Website Name :</label>
+      <input type="text" formControlName="feedName" class="form-control"
+        [ngClass]="{ 'is-invalid': submitted && f.feedName.errors }" />
+      <div *ngIf="submitted && f.feedName.errors" class="invalid-feedback">
+        <div *ngIf="f.feedName.errors?.required">Feed name is required</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="feedUrl">Website URL :</label>
+      <input type="text" formControlName="feedUrl" class="form-control"
+        [ngClass]="{ 'is-invalid': submitted && f.feedUrl.errors }" />
+      <div *ngIf="submitted && f.feedUrl.errors" class="invalid-feedback">
+        <div *ngIf="f.feedUrl.errors?.required">Feed URL is required</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="feedPeriodicity">Periodicity: </label>
+      <div class="input-group">
+        <input type="number" min="1" max="24" formControlName="feedPeriodicity" class="form-control"
+          [ngClass]="{ 'is-invalid': submitted && f.feedPeriodicity.errors }" />
+        <div *ngIf="submitted && f.feedPeriodicity.errors" class="invalid-feedback">
+          <div *ngIf="f.feedPeriodicity.errors?.required">Feed Periodicity is required</div>
+          <div *ngIf="f.feedPeriodicity.errors?.min || f.feedPeriodicity.errors?.max">Feed Periodicity need to be a number
+            between 1 and 24</div>
+        </div>
+        <select class="form-control form-select" formControlName="feedPeriodicityUnit" [ngClass]="{ 'is-invalid': submitted && f.feedPeriodicityUnit.errors }">
+          <option [ngValue]="null" disabled>Choose a periodicity unit ...</option>
+          <option *ngFor="let p of periodictyUnit" [ngValue]="p">
+            {{ p }}
+          </option>
+        </select>
+        <div *ngIf="submitted && f.feedPeriodicityUnit.invalid" class="invalid-feedback">
+          <div *ngIf="f.feedPeriodicityUnit.errors?.required">Feed Periodicity Unit is required.</div>
+        </div>
+      </div>
+      
+    </div>
+    <div class="text-center">
+      <button *ngIf="!isEdit" type="submit" class="btn btn-primary"><i class="bi bi-plus-circle-fill"></i> Add</button>
+      <button *ngIf="isEdit" type="submit" class="btn btn-primary"><i class="bi bi-pencil"></i> Edit</button>
+    </div>
+
+  </form>
+
+
+</div>

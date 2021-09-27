@@ -1,0 +1,22 @@
+<div class="page-header">
+    <h1>Consult my feed</h1>      
+</div>
+    <div class="card-body">
+        <div class="lead">
+            <ngx-datatable
+            class="bootstrap"
+            [rows]="rows"
+            [loadingIndicator]="loadingIndicator"
+            [columns]="columns"
+            [columnMode]="ColumnMode.force"
+            [headerHeight]="40"
+            [footerHeight]="40"
+            [limit]="10"
+            rowHeight="auto"
+            [reorderable]="reorderable"
+            >
+        
+            </ngx-datatable>
+        </div>
+    </div>
+
